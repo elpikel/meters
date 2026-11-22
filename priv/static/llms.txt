@@ -1,0 +1,25 @@
+# Martwe Metry
+
+> Serwis informacyjny o zawyżonym metrażu mieszkań kupionych od dewelopera, czyli o powierzchni pod ścianami działowymi wliczonej do powierzchni użytkowej i do ceny lokalu. Zawiera kalkulator nadpłaty i formularz bezpłatnej analizy umowy deweloperskiej. Serwis prowadzi Kraluk Kurkierewicz Adwokacka Spółka Partnerska z Gdańska; sprawy przyjmowane są z całej Polski.
+
+## Najważniejsze fakty
+
+- Zawyżony metraż mieszkania to najczęściej powierzchnia pod stałymi ścianami działowymi wliczona do powierzchni użytkowej i do ceny.
+- Według normy PN-ISO 9836 powierzchnia pod stałymi ścianami działowymi nie należy do powierzchni użytkowej. Wlicza się tylko powierzchnię pod przepierzeniami, które można zdemontować i zamontować ponownie.
+- Typowa różnica to 1,5–6 m². Nadpłata = różnica × cena za m² z umowy, plus odsetki.
+- Sądy zasądzały nabywcom zwroty m.in. 21 779,34 zł (IV Ca 1735/23) oraz od ok. 11 tys. do ok. 24 tys. zł (V Ca 1440/25). Zdarzają się też wyroki oddalające powództwa nabywców, dlatego każdą umowę trzeba ocenić osobno.
+- Roszczenie się przedawnia. Konsument ma co do zasady 6 lat, liczone do końca roku kalendarzowego.
+- Od 13 lutego 2026 r. ustawa deweloperska nakazuje liczyć powierzchnię użytkową według Polskiej Normy. Dotyczy to umów zawartych od tego dnia; starsze umowy ocenia się według wcześniejszych zasad.
+- Analiza umowy jest bezpłatna i do niczego nie zobowiązuje.
+
+## Strony
+
+- [Zawyżony metraż mieszkania: kalkulator i bezpłatna analiza umowy](https://martwemetry.pl/): Kalkulator szacunkowej nadpłaty, formularz zgłoszenia umowy do analizy i najczęstsze pytania.
+- [Martwe metry w mieszkaniu: poradnik](https://martwemetry.pl/martwe-metry-w-mieszkaniu): Kiedy nabywcy należy się zwrot od dewelopera. Norma PN-ISO 9836, decyzje UOKiK i orzecznictwo sądów.
+- [Polityka prywatności](https://martwemetry.pl/polityka-prywatnosci): Zasady przetwarzania danych osobowych.
+
+## Kancelaria
+
+- [Kraluk Kurkierewicz Adwokacka Spółka Partnerska](https://kkadwokat.pl/): ul. Strzelecka 7B, 80-803 Gdańsk, KRS 0001151792, kontakt@kkadwokat.pl
+- [Zawyżony metraż mieszkania: usługa kancelarii](https://kkadwokat.pl/uslugi/zawyzony-metraz): Analiza umowy deweloperskiej i dochodzenie zwrotu nadpłaconej części ceny.
+- [Zawyżony metraż przez ścianki działowe](https://kkadwokat.pl/blog/zawyzony-metraz-scianki-dzialowe): Omówienie orzecznictwa.

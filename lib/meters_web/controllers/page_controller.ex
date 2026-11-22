@@ -5,8 +5,8 @@ defmodule MetersWeb.PageController do
 
   alias Meters.Leads
 
-  @page_title "Martwe metry: sprawdź, czy deweloper zawyżył metraż mieszkania"
-  @meta_description "Deweloperzy doliczali do ceny mieszkania powierzchnię pod ścianami działowymi. Sprawdź w 2 minuty, ile mogłeś nadpłacić — bezpłatna analiza umowy."
+  @page_title "Zawyżony metraż mieszkania: sprawdź, ile możesz odzyskać | Martwe Metry"
+  @meta_description "Deweloper doliczył do ceny powierzchnię pod ścianami działowymi? Policz nadpłatę w kalkulatorze i zgłoś umowę do bezpłatnej analizy. Sądy zasądzały zwroty od 11 do 24 tys. zł."
 
   def home(conn, _params) do
     conn
@@ -62,7 +62,7 @@ defmodule MetersWeb.PageController do
   end
 
   # Bump when a page's content meaningfully changes so `lastmod` stays honest.
-  @sitemap_lastmod "2026-09-29"
+  @sitemap_lastmod "2026-11-22"
 
   @doc false
   def sitemap(conn, _params) do

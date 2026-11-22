@@ -16,6 +16,10 @@ import Config
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
+# Bing Webmaster Tools ownership tag (<meta name="msvalidate.01">); rendered
+# only when set.
+config :meters, :bing_site_verification, System.get_env("BING_SITE_VERIFICATION")
+
 if System.get_env("PHX_SERVER") do
   config :meters, MetersWeb.Endpoint, server: true
 end

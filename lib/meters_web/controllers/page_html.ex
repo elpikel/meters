@@ -24,7 +24,7 @@ defmodule MetersWeb.PageHTML do
 
   @doc """
   Renders JSON-LD structured data (schema.org) for the landing page:
-  a WebSite/Organization graph plus a FAQPage built from `faqs/0`, which
+  a WebSite/LegalService graph plus a FAQPage built from `faqs/0`, which
   makes the FAQ eligible for Google rich results.
   """
   def structured_data(assigns) do
@@ -36,13 +36,8 @@ defmodule MetersWeb.PageHTML do
         "@id" => base <> "/#website",
         "url" => base <> "/",
         "name" => "Martwe Metry",
-        "inLanguage" => "pl-PL"
-      },
-      %{
-        "@type" => "Organization",
-        "@id" => base <> "/#organization",
-        "name" => "Martwe Metry",
-        "url" => base <> "/"
+        "inLanguage" => "pl-PL",
+        "publisher" => %{"@id" => "https://kkadwokat.pl/#organization"}
       },
       %{
         "@type" => "LegalService",
@@ -71,7 +66,7 @@ defmodule MetersWeb.PageHTML do
         "@type" => "FAQPage",
         "@id" => base <> "/#faq",
         "mainEntity" =>
-          Enum.map(faqs(), fn {question, answer} ->
+          Enum.map(faqs(), fn %{question: question, answer: answer} ->
             %{
               "@type" => "Question",
               "name" => question,
@@ -140,19 +135,92 @@ defmodule MetersWeb.PageHTML do
   end
 
   @doc """
-  FAQ questions and plain-text answers. Single source of truth shared by the
-  rendered `<details>` list and the FAQPage structured data.
+  FAQ entries with plain-text answers. Single source of truth shared by the
+  rendered `<details>` list and the FAQPage structured data. `slug` feeds the
+  DOM id and the Plausible `pytanie` event property. The optional `link`
+  (`{url, label}`) is shown under the visible answer only.
   """
   def faqs do
     [
-      {"Skąd w ogóle ten problem?",
-       "Norma PN-ISO 9836 stanowi, że powierzchnia pod trwałymi ścianami działowymi to powierzchnia konstrukcji, nie użytkowa. Część deweloperów mimo to wliczała ją do metrażu, od którego liczona była cena — czasem pod nazwą „powierzchnia rozliczeniowa”. Płaciłeś więc za metry, z których fizycznie nie korzystasz."},
-      {"Czy każdemu należy się zwrot?",
-       "Nie. Orzecznictwo nie jest jednolite: kluczowe jest, czy deweloper jasno poinformował Cię o sposobie liczenia powierzchni. Dlatego pierwszym krokiem jest zawsze bezpłatna analiza Twojej konkretnej umowy, a nie pozew."},
-      {"Ile mam czasu?",
-       "Roszczenia konsumenta przedawniają się co do zasady po 6 latach, z końcem roku kalendarzowego. Jeśli kupiłeś mieszkanie w 2020 r., czas może upłynąć z końcem tego roku — dlatego warto sprawdzić to teraz."},
-      {"Ile to kosztuje?",
-       "Analiza umowy jest bezpłatna. Jeśli sprawa rokuje i zdecydujesz się ją prowadzić, warunki finansowe przedstawi Ci kancelaria przed podpisaniem czegokolwiek — z reguły jest to model powiązany z wynikiem sprawy."}
+      %{
+        slug: "co-to-jest",
+        question: "Co to jest zawyżony metraż mieszkania?",
+        answer:
+          "To sytuacja, w której powierzchnia przyjęta do wyliczenia ceny jest większa niż powierzchnia użytkowa lokalu. Najczęściej deweloper wliczył do niej powierzchnię pod ścianami działowymi."
+      },
+      %{
+        slug: "scianki-dzialowe",
+        question: "Czy ścianki działowe wlicza się do powierzchni użytkowej?",
+        answer:
+          "Zależy od rodzaju ściany. Według normy PN-ISO 9836 powierzchnia pod stałymi ścianami działowymi nie należy do powierzchni użytkowej. Wlicza się tylko powierzchnię pod przepierzeniami, które można zdemontować i zamontować ponownie.",
+        link:
+          {"https://kkadwokat.pl/blog/zawyzony-metraz-scianki-dzialowe",
+           "Zawyżony metraż przez ścianki działowe: omówienie orzecznictwa"}
+      },
+      %{
+        slug: "ile-odzyskac",
+        question: "Ile można odzyskać za zawyżony metraż mieszkania?",
+        answer:
+          "Różnicę powierzchni pomnożoną przez cenę za metr z umowy, plus odsetki. Przy 2,5 m² i cenie 11 000 zł za metr to 27 500 zł. W opublikowanych wyrokach sądy zasądzały od ok. 11 tys. do ok. 24 tys. zł na nabywcę."
+      },
+      %{
+        slug: "komu-zwrot",
+        question: "Czy każdemu należy się zwrot?",
+        answer:
+          "Nie. Wynik zależy od treści umowy, rodzaju ścian i wersji normy właściwej dla inwestycji. Zdarzają się też wyroki oddalające powództwa nabywców, dlatego każdą umowę trzeba ocenić osobno."
+      },
+      %{
+        slug: "jak-sprawdzic",
+        question: "Jak sprawdzić, czy deweloper zawyżył metraż?",
+        answer:
+          "Znajdź w umowie zapis o sposobie liczenia powierzchni, sprawdź rodzaj ścian w prospekcie informacyjnym i porównaj sumę powierzchni pomieszczeń z metrażem z umowy. Dokładny pomiar wykonuje geodeta."
+      },
+      %{
+        slug: "czas",
+        question: "Ile mam czasu na dochodzenie roszczenia?",
+        answer:
+          "Konsument ma co do zasady sześć lat, a termin kończy się z ostatnim dniem roku kalendarzowego. Im starsza umowa, tym mniej czasu, dlatego analizy nie warto odkładać."
+      },
+      %{
+        slug: "przepisy-2026",
+        question: "Czy nowe przepisy z 2026 r. obejmują moją umowę?",
+        answer:
+          "Od 13 lutego 2026 r. ustawa deweloperska nakazuje liczyć powierzchnię użytkową według Polskiej Normy. Dotyczy to umów zawartych od tego dnia. Starsze umowy ocenia się według wcześniejszych zasad, więc spory o nie pozostają aktualne."
+      },
+      %{
+        slug: "podpis",
+        question: "Czy podpisanie umowy i protokołu odbioru zamyka sprawę?",
+        answer:
+          "Niekoniecznie. Postanowienie umowy, które nie było indywidualnie uzgodnione i rażąco narusza interesy konsumenta, może zostać uznane za niedozwolone mimo podpisu."
+      },
+      %{
+        slug: "dokumenty",
+        question: "Jakie dokumenty są potrzebne do analizy?",
+        answer:
+          "Umowa deweloperska z załącznikami, akt notarialny, prospekt informacyjny, rzut lokalu i pomiar powykonawczy. Na początek wystarczy sama umowa i rzut."
+      },
+      %{
+        slug: "koszt",
+        question: "Ile kosztuje analiza umowy?",
+        answer:
+          "Analiza jest bezpłatna i do niczego nie zobowiązuje. Jeżeli w dokumentach jest podstawa do roszczenia, kancelaria przedstawia warunki prowadzenia sprawy przed podjęciem jakichkolwiek działań.",
+        link:
+          {"https://kkadwokat.pl/uslugi/zawyzony-metraz",
+           "Zawyżony metraż mieszkania: jak kancelaria prowadzi sprawę"}
+      },
+      %{
+        slug: "kto-analizuje",
+        question: "Kto analizuje umowę?",
+        answer:
+          "Kancelaria adwokacka Kraluk Kurkierewicz z Gdańska, która prowadzi spory nabywców z deweloperami.",
+        link: {"https://kkadwokat.pl/", "Kancelaria Kraluk Kurkierewicz"}
+      },
+      %{
+        slug: "gdansk",
+        question: "Czy muszę mieszkać w Gdańsku?",
+        answer:
+          "Nie. Dokumenty przesyłasz zdalnie, a konsument może pozwać dewelopera przed sąd właściwy dla swojego miejsca zamieszkania."
+      }
     ]
   end
 end

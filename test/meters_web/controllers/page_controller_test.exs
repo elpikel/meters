@@ -47,6 +47,36 @@ defmodule MetersWeb.PageControllerTest do
       assert html =~ ~s(name="twitter:card")
       assert html =~ ~s(type="application/ld+json")
       assert html =~ ~s("@type":"FAQPage")
+      assert html =~ "<title"
+      assert html =~ "Zawyżony metraż mieszkania: sprawdź, ile możesz odzyskać | Martwe Metry"
+      assert html =~ ~s("publisher":{"@id":"https://kkadwokat.pl/#organization"})
+      refute html =~ "fonts.googleapis.com"
+    end
+
+    test "renders the visible FAQ and FAQPage JSON-LD from the same entries", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+      document = LazyHTML.from_document(html)
+      faqs = MetersWeb.PageHTML.faqs()
+
+      assert length(faqs) == 12
+      assert document |> LazyHTML.query("#faq details") |> Enum.count() == 12
+
+      for faq <- faqs do
+        assert document |> LazyHTML.query("#faq-" <> faq.slug) |> Enum.count() == 1
+      end
+
+      assert html =~ ~s("name":"Co to jest zawyżony metraż mieszkania?")
+      # kancelaria links sit under the visible answers
+      assert document |> LazyHTML.query("#faq a[href^='https://kkadwokat.pl']") |> Enum.count() ==
+               3
+    end
+
+    test "links to the kancelaria service page and the guide with keyword anchors", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+
+      assert html =~ ~s(href="https://kkadwokat.pl/uslugi/zawyzony-metraz")
+      assert html =~ "adwokat od zawyżonego metrażu"
+      assert html =~ "Zawyżony metraż mieszkania: poradnik"
     end
 
     test "wires up the analytics script and tagged conversion events", %{conn: conn} do

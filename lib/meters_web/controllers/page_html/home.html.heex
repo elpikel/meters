@@ -4,7 +4,10 @@
 <main class="wrap">
   <%!-- HERO --%>
   <div class="hero">
-    <h1>Zapłaciłeś za metry, <span class="mark">na których stoją ściany</span>.</h1>
+    <p class="eyebrow">Zawyżony metraż mieszkania</p>
+    <h1>
+      Zawyżony metraż mieszkania? Zapłaciłeś za metry, <span class="mark">na których stoją ściany</span>.
+    </h1>
     <p class="lead">
       Część deweloperów doliczała do ceny mieszkania powierzchnię pod ścianami działowymi — <strong>
         średnio 1,5–6 m², czyli często kilkanaście, a nawet kilkadziesiąt tysięcy złotych
@@ -118,10 +121,34 @@
     </div>
   </div>
 
+  <%!-- W SKRÓCIE --%>
+  <section id="w-skrocie">
+    <p class="eyebrow">Najważniejsze fakty</p>
+    <h2>W skrócie</h2>
+    <ul class="tldr">
+      <li>
+        <strong>Zawyżony metraż mieszkania</strong>
+        to najczęściej powierzchnia pod stałymi ścianami działowymi wliczona do powierzchni
+        użytkowej i do ceny.
+      </li>
+      <li>
+        Typowa różnica to <strong>1,5–6 m²</strong>. Nadpłata = różnica × cena za m² z umowy.
+      </li>
+      <li>
+        Sądy zasądzały nabywcom zwroty m.in. <strong>21 779,34 zł</strong>
+        (IV Ca 1735/23) oraz od ok. 11 tys. do ok. 24 tys. zł (V Ca 1440/25).
+      </li>
+      <li>
+        Roszczenie się przedawnia. Konsument ma co do zasady <strong>6 lat</strong>, liczone do
+        końca roku kalendarzowego.
+      </li>
+    </ul>
+  </section>
+
   <%!-- KALKULATOR --%>
   <section id="kalkulator">
     <p class="eyebrow">Krok 1 — Szacunek</p>
-    <h2>Ile mogłeś nadpłacić?</h2>
+    <h2>Zawyżony metraż mieszkania: ile mogłeś nadpłacić?</h2>
     <p class="sub">
       Orientacyjne wyliczenie. Dokładną kwotę ustala analiza umowy i rzutu — dla Ciebie bezpłatna.
     </p>
@@ -175,7 +202,7 @@
   <%!-- FORMULARZ --%>
   <section id="zgloszenie">
     <p class="eyebrow">Krok 2 — Zgłoszenie</p>
-    <h2>Bezpłatna analiza umowy</h2>
+    <h2>Bezpłatna analiza umowy deweloperskiej</h2>
     <p class="sub">Wypełnij, a skontaktujemy się w ciągu 2 dni roboczych.</p>
 
     <div class="calc">
@@ -342,7 +369,7 @@
   <%!-- JAK TO DZIAŁA --%>
   <section>
     <p class="eyebrow">Proces</p>
-    <h2>Jak to działa</h2>
+    <h2>Jak odzyskać pieniądze za zawyżony metraż</h2>
     <div class="steps">
       <div class="step">
         <div class="no">1</div>
@@ -359,16 +386,11 @@
         <div>
           <h3>Kancelaria bezpłatnie analizuje umowę</h3>
           <p>
-            Współpracująca
-            <a
-              href="https://kkadwokat.pl"
+            Kancelaria adwokacka Kraluk Kurkierewicz z Gdańska (<a
+              href="https://kkadwokat.pl/uslugi/zawyzony-metraz"
               target="_blank"
               rel="noopener"
-            >
-              kancelaria adwokacka Kraluk Kurkierewicz
-            </a>
-            z Gdańska sprawdza umowę
-            deweloperską i rzut lokalu.
+            >adwokat od zawyżonego metrażu</a>) sprawdza umowę deweloperską i rzut lokalu.
             <strong>Analiza nic nie kosztuje i do niczego nie zobowiązuje.</strong>
           </p>
         </div>
@@ -389,53 +411,17 @@
   <%!-- FAKTY --%>
   <section>
     <p class="eyebrow">Fakty, nie obietnice</p>
-    <h2>Najczęstsze pytania</h2>
-    <div class="facts">
-      <details>
-        <summary class="plausible-event-name=FAQ plausible-event-pytanie=problem">
-          Skąd w ogóle ten problem?
+    <h2>Zawyżony metraż mieszkania: najczęstsze pytania</h2>
+    <div class="facts" id="faq">
+      <details :for={faq <- faqs()} id={"faq-" <> faq.slug}>
+        <summary class={"plausible-event-name=FAQ plausible-event-pytanie=" <> faq.slug}>
+          {faq.question}
         </summary>
         <div class="a">
-          Norma PN-ISO 9836 stanowi, że powierzchnia pod trwałymi ścianami działowymi to
-          powierzchnia <strong>konstrukcji, nie użytkowa</strong>. Część deweloperów mimo to
-          wliczała ją do metrażu, od którego liczona była cena — czasem pod nazwą „powierzchnia
-          rozliczeniowa". Płaciłeś więc za metry, z których fizycznie nie korzystasz.
-          Kancelaria Kraluk Kurkierewicz szczegółowo omawia orzecznictwo w artykule <a
-            href="https://kkadwokat.pl/blog/zawyzony-metraz-scianki-dzialowe"
-            target="_blank"
-            rel="noopener"
-          >Zawyżony metraż przez ścianki działowe</a>.
-        </div>
-      </details>
-      <details>
-        <summary class="plausible-event-name=FAQ plausible-event-pytanie=komu-zwrot">
-          Czy każdemu należy się zwrot?
-        </summary>
-        <div class="a">
-          <strong>Nie — i nie uwierz nikomu, kto twierdzi inaczej.</strong>
-          Orzecznictwo nie jest jednolite: kluczowe jest, czy deweloper jasno poinformował Cię o
-          sposobie liczenia powierzchni. Dlatego pierwszym krokiem jest zawsze bezpłatna analiza
-          Twojej konkretnej umowy, a nie pozew.
-        </div>
-      </details>
-      <details>
-        <summary class="plausible-event-name=FAQ plausible-event-pytanie=czas">
-          Ile mam czasu?
-        </summary>
-        <div class="a">
-          Roszczenia konsumenta przedawniają się co do zasady <strong>po 6 latach</strong>, z
-          końcem roku kalendarzowego. Jeśli kupiłeś mieszkanie w 2020 r., czas może upłynąć z
-          końcem tego roku — dlatego warto sprawdzić to teraz, nie „kiedyś".
-        </div>
-      </details>
-      <details>
-        <summary class="plausible-event-name=FAQ plausible-event-pytanie=koszt">
-          Ile to kosztuje?
-        </summary>
-        <div class="a">
-          Analiza umowy jest <strong>bezpłatna</strong>. Jeśli sprawa rokuje i zdecydujesz się ją
-          prowadzić, warunki finansowe przedstawi Ci kancelaria przed podpisaniem czegokolwiek —
-          z reguły jest to model powiązany z wynikiem sprawy.
+          {faq.answer}
+          <p :if={faq[:link]} class="more">
+            <a href={elem(faq.link, 0)} target="_blank" rel="noopener">{elem(faq.link, 1)} →</a>
+          </p>
         </div>
       </details>
     </div>
@@ -444,7 +430,7 @@
   <%!-- PORADNIK (teaser) --%>
   <section>
     <p class="eyebrow">Poradnik</p>
-    <h2>Czym są „martwe metry”?</h2>
+    <h2>Czym są „martwe metry”, czyli zawyżony metraż mieszkania?</h2>
     <p class="sub">
       Powierzchnia pod ścianami działowymi, wliczona do metrażu i ceny mieszkania.
     </p>
@@ -457,7 +443,7 @@
       ceny — na tle decyzji UOKiK z 2025 r. i orzecznictwa sądów.
     </p>
     <.link href={~p"/martwe-metry-w-mieszkaniu"} class="btn">
-      Czytaj poradnik →
+      Zawyżony metraż mieszkania: poradnik →
     </.link>
   </section>
 </main>
