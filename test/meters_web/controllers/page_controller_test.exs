@@ -51,6 +51,7 @@ defmodule MetersWeb.PageControllerTest do
       assert html =~ "Zawyżony metraż mieszkania: sprawdź, ile możesz odzyskać | Martwe Metry"
       assert html =~ ~s("publisher":{"@id":"https://kkadwokat.pl/#organization"})
       refute html =~ "fonts.googleapis.com"
+      assert html =~ ~s(name="msvalidate.01" content="BE0CFAD70F8C7A2712273F550B6B7166")
     end
 
     test "renders the visible FAQ and FAQPage JSON-LD from the same entries", %{conn: conn} do
