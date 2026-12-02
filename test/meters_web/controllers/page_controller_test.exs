@@ -48,7 +48,7 @@ defmodule MetersWeb.PageControllerTest do
       assert html =~ ~s(type="application/ld+json")
       assert html =~ ~s("@type":"FAQPage")
       assert html =~ "<title"
-      assert html =~ "Zawyżony metraż mieszkania: sprawdź, ile możesz odzyskać | Martwe Metry"
+      assert html =~ "Zawyżony metraż mieszkania: ile możesz odzyskać? | Martwe Metry"
       assert html =~ ~s("publisher":{"@id":"https://kkadwokat.pl/#organization"})
       refute html =~ "fonts.googleapis.com"
       assert html =~ ~s(name="msvalidate.01" content="BE0CFAD70F8C7A2712273F550B6B7166")
@@ -100,8 +100,8 @@ defmodule MetersWeb.PageControllerTest do
       assert html =~ ~s(rel="canonical")
       assert html =~ ~s("@type":"Article")
       assert html =~ "PN-ISO 9836"
-      # keyword-rich backlink to the kancelaria (SEO for kkadwokat.pl)
-      assert html =~ ~s(href="https://kkadwokat.pl")
+      # backlink to the kancelaria's service page (SEO for kkadwokat.pl)
+      assert html =~ ~s(href="https://kkadwokat.pl/uslugi/zawyzony-metraz")
     end
   end
 
