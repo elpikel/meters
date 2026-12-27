@@ -1,0 +1,19 @@
+<Layouts.flash_group flash={@flash} />
+
+<main class="wrap">
+  <section>
+    <p class="eyebrow">Blog</p>
+    <h1>Metraż mieszkania: umowa, odbiór i zwrot nadpłaty</h1>
+    <p class="sub">
+      Artykuły przygotowuje <a href="https://kkadwokat.pl/">Kancelaria Adwokacka Kraluk Kurkierewicz</a>.
+    </p>
+
+    <ul id="blog-articles" class="post-list">
+      <li :for={article <- @articles} id={"post-#{article.slug}"}>
+        <time datetime={article.published_at}>{format_date(article.published_at)}</time>
+        <h2><.link href={~p"/blog/#{article.slug}"}>{article.title}</.link></h2>
+        <p>{article.excerpt}</p>
+      </li>
+    </ul>
+  </section>
+</main>

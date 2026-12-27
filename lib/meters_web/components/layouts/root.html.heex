@@ -99,6 +99,13 @@
           >
             Poradnik
           </.link>
+          <.link
+            href={~p"/blog"}
+            class={String.starts_with?(@conn.request_path, "/blog") && "is-active"}
+            aria-current={@conn.request_path == "/blog" && "page"}
+          >
+            Blog
+          </.link>
           <.link href={~p"/#zgloszenie"} class="topnav-cta">Sprawdź umowę</.link>
         </nav>
       </div>

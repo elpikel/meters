@@ -1,0 +1,35 @@
+<Layouts.flash_group flash={@flash} />
+<script type="application/ld+json">
+  <%= raw(Jason.encode!(structured_data(@article, @canonical_url))) %>
+</script>
+
+<main class="wrap">
+  <article>
+    <section>
+      <h1>{@article.title}</h1>
+      <p class="sub">
+        <a id="article-author-link" href={@article.author_url} rel="author">{@article.author}</a>
+        · <time datetime={@article.published_at}>{format_date(@article.published_at)}</time>
+      </p>
+
+      <div id="article-content" class="legal">
+        {raw(@article.content)}
+      </div>
+
+      <.link href={~p"/#zgloszenie"} class="btn">Zgłoś umowę do bezpłatnej analizy</.link>
+    </section>
+  </article>
+
+  <section class="legal">
+    <h2>Inne artykuły</h2>
+    <ul id="other-articles">
+      <li>
+        <.link href={~p"/martwe-metry-w-mieszkaniu"}>Martwe metry w mieszkaniu: poradnik</.link>
+      </li>
+      <li :for={other <- @other_articles}>
+        <.link href={~p"/blog/#{other.slug}"}>{other.title}</.link>
+      </li>
+    </ul>
+    <p class="legal-back"><.link href={~p"/blog"}>← Wszystkie artykuły</.link></p>
+  </section>
+</main>

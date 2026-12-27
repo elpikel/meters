@@ -3,6 +3,7 @@ defmodule MetersWeb.PageController do
 
   import Phoenix.Component, only: [to_form: 1]
 
+  alias Meters.Blog
   alias Meters.Leads
 
   @page_title "Zawyżony metraż mieszkania: ile możesz odzyskać? | Martwe Metry"
@@ -61,23 +62,32 @@ defmodule MetersWeb.PageController do
     |> render(:privacy)
   end
 
-  # Bump when a page's content meaningfully changes so `lastmod` stays honest.
-  @sitemap_lastmod "2026-12-02"
+  # Bump a page's date when its content meaningfully changes so `lastmod` stays
+  # honest. Blog dates come from the articles.
+  @home_lastmod "2026-12-27"
+  @guide_lastmod "2026-12-02"
+  @privacy_lastmod "2026-12-02"
 
   @doc false
   def sitemap(conn, _params) do
-    pages = [
-      {url(~p"/"), "weekly", "1.0"},
-      {url(~p"/martwe-metry-w-mieszkaniu"), "monthly", "0.8"},
-      {url(~p"/polityka-prywatnosci"), "yearly", "0.3"}
-    ]
+    articles =
+      for article <- Blog.list_articles() do
+        {url(~p"/blog/#{article.slug}"), article.updated_at, "monthly", "0.7"}
+      end
+
+    pages =
+      [
+        {url(~p"/"), @home_lastmod, "weekly", "1.0"},
+        {url(~p"/martwe-metry-w-mieszkaniu"), @guide_lastmod, "monthly", "0.8"},
+        {url(~p"/blog"), Blog.last_updated_on(), "monthly", "0.7"}
+      ] ++ articles ++ [{url(~p"/polityka-prywatnosci"), @privacy_lastmod, "yearly", "0.3"}]
 
     entries =
-      Enum.map_join(pages, "\n", fn {loc, changefreq, priority} ->
+      Enum.map_join(pages, "\n", fn {loc, lastmod, changefreq, priority} ->
         """
           <url>
             <loc>#{loc}</loc>
-            <lastmod>#{@sitemap_lastmod}</lastmod>
+            <lastmod>#{lastmod}</lastmod>
             <changefreq>#{changefreq}</changefreq>
             <priority>#{priority}</priority>
           </url>\

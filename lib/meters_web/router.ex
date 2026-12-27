@@ -20,6 +20,8 @@ defmodule MetersWeb.Router do
     get "/", PageController, :home
     post "/leads", PageController, :create
     get "/martwe-metry-w-mieszkaniu", PageController, :guide
+    get "/blog", BlogController, :index
+    get "/blog/:slug", BlogController, :show
     get "/polityka-prywatnosci", PageController, :privacy
     get "/sitemap.xml", PageController, :sitemap
   end
